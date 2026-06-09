@@ -25,7 +25,18 @@ secondbrain/
    └─ merge_delta.py     세션 delta.jsonl을 브레인 파일에 병합(문장 단위 성장)
 ```
 
-## 🚀 아내가 쓰는 법 (Claude.ai, API 키 불필요)
+## 🚀 아내가 쓰는 법 — 두 가지 경로
+
+### ⭐ 경로 A: 데스크톱 Cowork (자동 학습, 추천 — Max 플랜)
+Claude 데스크톱 앱에서 이 폴더를 연결하면 **문장마다 브레인이 파일에 자동 저장**됩니다.
+→ 세팅 방법: **`SETUP_데스크톱_맥북.md`** 참고. 지침은 `brain/custom_instructions_cowork.md`.
+
+### 경로 B: claude.ai 웹 Projects (수동 머지)
+파일 자동 저장은 안 되지만 어디서나 됨. 아래 단계 + delta 머지(🧠 섹션) 사용.
+
+---
+
+### 경로 B 상세 (Claude.ai 웹, API 키 불필요)
 
 1. [claude.ai](https://claude.ai) 로그인 → **프로젝트(Projects) 새로 만들기**.
 2. 프로젝트 **지침(Instructions)** 칸에 `brain/custom_instructions.md` 내용을 붙여넣기.
