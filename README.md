@@ -21,7 +21,8 @@ secondbrain/
 └─ scripts/                  ← 분석 파이프라인 (번역 더 쌓이면 재실행)
    ├─ extract_align.py   1) 일본어‖DeepL‖아내 문장 정렬
    ├─ extract_edits.py   2) 수정 단위 추출/집계
-   └─ generate_brain.py  3) 사례집·용어후보 생성
+   ├─ generate_brain.py  3) 사례집·용어후보 생성
+   └─ merge_delta.py     세션 delta.jsonl을 브레인 파일에 병합(문장 단위 성장)
 ```
 
 ## 🚀 아내가 쓰는 법 (Claude.ai, API 키 불필요)
@@ -33,16 +34,34 @@ secondbrain/
 4. 이제 그 프로젝트 안에서 일본어 문장을 한 줄씩 붙여넣고 번역받으세요.
    Claude가 아내 스타일 규칙과 과거 사례를 참고해 제안 + 근거를 줍니다.
 
-## 🔁 브레인 키우기 (배치 업데이트)
+## 🧠 브레인 키우기 — 문장마다 (주 방식)
 
-아내가 새 챕터를 번역하면 두뇌를 갱신합니다:
+Claude.ai는 지식 파일을 스스로 못 고치지만, **대화 중 살아있는 "브레인 추가분"
+(delta.jsonl Artifact)을 문장마다 갱신**하도록 지침에 넣어놨습니다.
+
+1. 아내가 DeepL 한글 문장을 다듬을 때, 당신(Claude) 제안과 **다르게 결정**하면
+   Claude가 그 학습을 `delta.jsonl`에 한 줄 기록 → **즉시 다음 문장부터 반영**.
+   (세션이 진행될수록 똑똑해짐 = 진짜 문장 단위 성장)
+2. 작업이 끝나면 아내가 **`delta.jsonl` Artifact를 내려받아** 남편에게 전달.
+3. 남편이 영구 저장:
+   ```bash
+   python3 scripts/merge_delta.py delta.jsonl
+   ```
+   → `glossary.yaml`·`exemplars.jsonl`에 추가, 새 규칙은 `learned_rules.md`에 누적.
+4. 갱신된 `brain/` 파일을 Claude.ai 지식에 **다시 업로드** → 다음 세션부터 영구 반영.
+
+> 즉 "세션 안에서는 자동 성장, 세션 간에는 머지 1번으로 영구화" 구조입니다.
+
+## 🔁 브레인 키우기 — 챕터 단위 (배치, 대량)
+
+아내가 한 챕터를 통째로 다듬어 새 `.docx`가 생기면:
 
 1. 새 DeepL 번역본 + 아내 수정본 `.docx`를 준비.
-2. `scripts/extract_align.py` 안의 입력 파일 경로를 새 파일로 바꾸고 실행.
-3. `extract_edits.py` → `generate_brain.py` 순서로 실행.
-4. 늘어난 `exemplars.jsonl`·`glossary` 를 다시 Claude.ai 지식에 업로드.
-5. `style_guide.md`·`open_questions.md`는 아내가 직접 읽고 손으로 다듬어도 됨
-   (이 두뇌의 주인은 아내입니다).
+2. `scripts/extract_align.py` 입력 경로를 새 파일로 바꿔 실행.
+3. `extract_edits.py` → `generate_brain.py` 순서로 실행 → 사례 대량 증식.
+4. 늘어난 `exemplars.jsonl`·`glossary`를 Claude.ai 지식에 재업로드.
+5. `style_guide.md`·`learned_rules.md`·`open_questions.md`는 아내/남편이 직접
+   읽고 손으로 다듬어도 됨 (이 두뇌의 주인은 아내입니다).
 
 ## ⚠️ 주의 (저작권/사생활)
 `data/`와 `brain/exemplars.jsonl`에는 출판 도서(『천사일기』)의 번역 텍스트가
