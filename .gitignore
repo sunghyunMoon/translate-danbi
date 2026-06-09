@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+# 원본 도서 파일은 저장소에 넣지 않음 (저작권)
+*.pdf
+*.docx

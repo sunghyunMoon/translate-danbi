@@ -1,0 +1,58 @@
+# 용어집 (Second Brain) — 일본어→아내 선호 표기
+# 출처: 천사일기 part01 분석. 새 번역분이 쌓이면 갱신.
+# kind: name(고유명사) | term(어휘) | unit(단위) | fix(오역교정)
+
+# ── 고유명사: DeepL 음역 → 아내 관용표기 ──
+names:
+  - ja: きぬ
+    deepl: 키누
+    wife: 기누
+    note: 큰딸 이름. 가장 자주 등장.
+  - ja: 笠井
+    deepl: 카사이
+    wife: 가사이
+    note: 인명. 어두 경음화 회피(카→가).
+  - ja: 高野（たかの）
+    deepl: 고야
+    wife: 다카노
+    note: 高野=다카노. DeepL이 한자 음독을 오독. 음악가 다카노 히로시(高野寛).
+  - ja: 加川良
+    deepl: 가가와 료 / 양씨
+    wife: 가가와 료(加川良)
+    note: 첫 등장 시 한자 병기. DeepL이 '良さん'을 '양씨'로 오역하므로 주의.
+
+# ── 어휘 선호 ──
+terms:
+  - ja: について / に対する
+    deepl: ~에 대해 / ~에 대한
+    wife: ~에 관해 / ~에 관한
+  - ja: 死ぬ
+    deepl: 죽다
+    wife: 세상을 떠나다
+    note: 사람의 죽음은 완곡·격식.
+  - ja: 長女
+    deepl: 장녀
+    wife: 큰딸
+  - ja: 自分
+    deepl: 자신(을)
+    wife: 자기(를)
+  - ja: しかし
+    deepl: 하지만
+    wife: 그런데
+  - ja: ~のような
+    deepl: ~것 같은
+    wife: ~듯한
+
+# ── 단위 ──
+units:
+  - ja: 円
+    deepl: 원
+    wife: 엔
+    note: 통화 단위 오역 주의(한국 원이 아니라 일본 엔).
+
+# ── 오역 교정(DeepL 약점) ──
+fixes:
+  - ja: 幻（まぼろし）
+    deepl: 마보로시
+    wife: 환상
+    note: DeepL이 가타카나/한자를 음차로 흘리는 경우 → 뜻으로 번역.
